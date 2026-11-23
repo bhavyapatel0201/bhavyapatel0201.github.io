@@ -71,7 +71,7 @@ window.DEFAULT_CONTENT_FALLBACK = {
     },
     {
       "label": "Building",
-      "text": "This portfolio: a framework-free 3D canvas scene with swipe navigation"
+      "text": "A dbt and DuckDB retail analytics platform, and an AI-assisted astrology engine that keeps the LLM to computed facts"
     }
   ],
   "nowUpdated": "Nov 2026",
@@ -177,6 +177,104 @@ window.DEFAULT_CONTENT_FALLBACK = {
     }
   ],
   "projects": [
+    {
+      "id": "f1-race-dashboard",
+      "title": "F1 Race Data Dashboard & Winner Predictor",
+      "category": "aiml",
+      "tags": [
+        "Python",
+        "Streamlit",
+        "Plotly",
+        "LightGBM"
+      ],
+      "summary": "Interactive dashboard on real Formula 1 data, plus a race-winner model evaluated with leak-free features, walk-forward validation and a held-out test season.",
+      "links": {
+        "github": "https://github.com/bhavyapatel0201/f1-race-dashboard",
+        "demo": ""
+      },
+      "details": {
+        "highlights": [
+          "Built a Streamlit dashboard on the Jolpica-F1 API with results, race trace, driver gap, pit strategy, stint pace and track evolution views.",
+          "Built a race-winner predictor (logistic regression and LightGBM) on rolling form, Elo-style driver and team ratings and circuit history.",
+          "Wrote tests that change a race's result and assert none of that race's own features move, to catch data leakage.",
+          "Evaluated by season only: walk-forward on 2020 to 2025, then one run on a held-out 2026 season.",
+          "Reported the result honestly: the starting grid carried most of the signal, and the chosen model did not beat the pole sitter at picking winners on the 20-race test."
+        ]
+      },
+      "metrics": "27 tests • walk-forward 2020–2025 • held-out 2026 season"
+    },
+    {
+      "id": "retail-analytics-platform",
+      "title": "Retail Analytics Platform (dbt + DuckDB)",
+      "category": "data",
+      "tags": [
+        "dbt",
+        "DuckDB",
+        "SQL",
+        "Python"
+      ],
+      "summary": "dbt analytics project on the Olist Brazilian e-commerce dataset: raw loader and tested staging layer done, marts in progress.",
+      "links": {
+        "github": "https://github.com/bhavyapatel0201/retail-analytics-platform",
+        "demo": ""
+      },
+      "details": {
+        "highlights": [
+          "Loaded the nine Olist CSVs into DuckDB as raw text so every cleaning step lives in tested, version-controlled dbt models.",
+          "Built nine staging views that rename, cast and trim, with source tests on the keys (9 views and 8 source tests passing).",
+          "Profiled the raw data first and recorded what it showed: customer_id is per order, so the real key is customer_unique_id, and geolocation collapses from about 1,000,000 rows to one row per zip prefix.",
+          "Chose DuckDB over Snowflake, BigQuery and PostgreSQL in a written decision record: free, reproducible and one local file."
+        ]
+      },
+      "metrics": "9 staging views • 8 source tests passing"
+    },
+    {
+      "id": "kitsune-nids",
+      "title": "Kitsune NIDS: Network Intrusion Detector",
+      "category": "aiml",
+      "tags": [
+        "Python",
+        "Autoencoders",
+        "Network security",
+        "pytest"
+      ],
+      "summary": "Team project: an online network intrusion detector that scores each packet with an autoencoder ensemble over damped per-host statistics, our own implementation of Kitsune (NDSS 2018).",
+      "links": {
+        "github": "https://github.com/bhavyapatel0201/kitsune-nids",
+        "demo": ""
+      },
+      "details": {
+        "highlights": [
+          "Part of a five-person University of Windsor team building an online detector from packets to alerts: 115 damped statistics per packet feed an autoencoder ensemble.",
+          "Owned the lab: virtual machine setup, benign traffic generation and the attack scripts used to evaluate the detector.",
+          "Built a timed attack scenario runner with a dry-run mode and validation.",
+          "Worked through branches, pull requests, peer review and CI on every change."
+        ]
+      }
+    },
+    {
+      "id": "ketana-drishti",
+      "title": "Ketana Drishti: AI-Assisted Vedic Astrology",
+      "category": "aiml",
+      "tags": [
+        "Python",
+        "LLM",
+        "Testing"
+      ],
+      "summary": "Computes first, interprets second: an ephemeris engine builds the chart, a rules layer derives facts, and an LLM is limited to explaining the facts it is given.",
+      "links": {
+        "github": "https://github.com/bhavyapatel0201/ketana-drishti",
+        "demo": ""
+      },
+      "details": {
+        "highlights": [
+          "Separated calculation from interpretation: the chart engine and rules layer compute, and each fact carries an id and the path it came from.",
+          "Computed the Vimshottari dasha from the Moon's longitude and documented the choice in an architecture decision record.",
+          "Shipped tagged releases (v0.1.0 chart engine, v0.2.0 rules layer) with a changelog and a large automated test suite.",
+          "Added a web interface with language switching, and states plainly that astrology has no validated predictive evidence."
+        ]
+      }
+    },
     {
       "id": "sales-data-warehouse",
       "title": "Adaptive Sales Data Warehouse",
@@ -319,27 +417,27 @@ window.DEFAULT_CONTENT_FALLBACK = {
     },
     {
       "id": "credit-card-analysis",
-      "title": "Credit Card Comparison & Web Automation",
+      "title": "Credit Card Comparison & Web Search Engine",
       "category": "data",
       "tags": [
-        "Python",
-        "Selenium",
-        "BeautifulSoup",
-        "pandas"
+        "Java",
+        "Spring Boot",
+        "React",
+        "Selenium"
       ],
-      "summary": "Python automation that collected and cross-checked data on 20 credit cards from live sources.",
+      "summary": "University group project: a Spring Boot web app that crawls bank credit card pages with Selenium, counts keyword frequency, tracks search history and shows results in a React dashboard.",
       "links": {
-        "github": "https://github.com/bhavyapatel0201/Credit-Card-Comparison-Analysis-",
+        "github": "https://github.com/bhavyapatel0201/Credit-Card-Comparison-Analysis",
         "demo": ""
       },
       "details": {
         "highlights": [
-          "Collected and cross-checked data on 20 credit cards from live websites with Selenium and BeautifulSoup.",
-          "Added data-quality checks that flag inconsistencies before they reach the report.",
-          "Wrote one comparison report for a non-technical reader, with extraction logic that can be re-run as sources change."
+          "Crawls bank credit card pages with Selenium and ChromeDriver.",
+          "Counts keyword frequency across crawled pages and records search history.",
+          "React and Vite dashboard connected to a Spring Boot REST API."
         ]
       },
-      "metrics": "20 credit cards compared"
+      "metrics": "University group project"
     },
     {
       "id": "expense-tracker-android",
